@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — PrimeGrow Web Design</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hero-bg"></div>
+
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="logo">Prime<span>Grow</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="work.html">Our Work</a>
+    <a href="contact.html" class="active">Contact</a>
+  </div>
+  <a href="https://wa.me/9606194167?text=Hi! I want a website for my business." class="btn btn-primary" target="_blank" style="font-size:0.85rem;padding:11px 22px">
+    <i class="fab fa-whatsapp"></i> Free Quote
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="contact-grid">
+  <!-- INFO -->
+  <div class="contact-info">
+    <div class="section-tag">Get In Touch</div>
+    <h1>Let's Build Your <span class="gradient-text">Dream Website</span></h1>
+    <p>Tell us about your business and what you need. We'll get back to you within a few hours with a plan and quote — absolutely free.</p>
+
+    <div class="contact-method">
+      <div class="c-icon"><i class="fab fa-whatsapp"></i></div>
+      <div class="c-info">
+        <strong>WhatsApp (Fastest)</strong>
+        <span>+91 98765 43210 — usually reply in 1–2 hrs</span>
+      </div>
+    </div>
+    <div class="contact-method">
+      <div class="c-icon"><i class="fas fa-envelope"></i></div>
+      <div class="c-info">
+        <strong>Email</strong>
+        <span>hello@primegrow.in</span>
+      </div>
+    </div>
+    <div class="contact-method">
+      <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <div class="c-info">
+        <strong>Location</strong>
+        <span>Hyderabad, Telangana 🇮🇳 — serving clients across India</span>
+      </div>
+    </div>
+    <div class="contact-method">
+      <div class="c-icon"><i class="fas fa-clock"></i></div>
+      <div class="c-info">
+        <strong>Working Hours</strong>
+        <span>Mon–Sat, 9 AM – 8 PM IST</span>
+      </div>
+    </div>
+
+    <div style="margin-top:36px;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius)">
+      <p style="font-size:0.85rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Prefer instant chat?</p>
+      <a href="https://wa.me/9606194167?text=Hi! I want a website for my business." class="btn btn-primary" target="_blank" style="width:100%;justify-content:center">
+        <i class="fab fa-whatsapp"></i> Open WhatsApp Now
+      </a>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="contact-form">
+    <h2>Send Us a Message</h2>
+    <p>Fill this out and we'll reply within a few hours.</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fname">Your Name *</label>
+        <input type="text" id="fname" placeholder="Suresh Kumar" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone / WhatsApp *</label>
+        <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="you@gmail.com">
+    </div>
+
+    <div class="form-group">
+      <label for="business">Business Type *</label>
+      <select id="business" required>
+        <option value="" disabled selected>Select your business type</option>
+        <option>Restaurant / Cafe / Food</option>
+        <option>Salon / Spa / Beauty</option>
+        <option>Real Estate / Property</option>
+        <option>Clinic / Doctor / Healthcare</option>
+        <option>Coaching / Tuition / Education</option>
+        <option>Retail Shop / Boutique</option>
+        <option>Consulting / Professional Services</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="plan">Budget / Package</label>
+      <select id="plan">
+        <option value="" disabled selected>Select your budget</option>
+        <option>Starter — ₹4,999 (Landing page)</option>
+        <option>Growth — ₹9,999 (3–5 pages)</option>
+        <option>Premium — ₹19,999 (Full website)</option>
+        <option>Not sure — help me decide</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="message">Tell Us About Your Business</label>
+      <textarea id="message" rows="4" placeholder="What does your business do? What do you want your website to achieve? Any specific pages or features you need?"></textarea>
+    </div>
+
+    <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:15px" onclick="sendEnquiry()">
+      <i class="fas fa-paper-plane"></i> Send Enquiry
+    </button>
+    <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:12px">
+      Or just <a href="https://wa.me/9606194167" target="_blank" style="color:var(--primary-lt)">WhatsApp us directly</a> — faster!
+    </p>
+  </div>
+</div>
+
+<!-- FAQ Strip -->
+<section class="section dark-section" style="padding:60px 0">
+  <div class="container narrow">
+    <h2 class="section-title center">Before You Reach Out</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">How quickly will you reply? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">We reply on WhatsApp within 1–2 hours during working hours (9 AM – 8 PM IST). Form submissions are replied to within 4 hours.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do I need to pay anything upfront? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">The consultation is completely free. If you decide to proceed, we take 50% advance before starting and 50% after you approve the final site.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How do we communicate during the project? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Everything happens on WhatsApp — we share previews, collect feedback, and send the final files all through WhatsApp. Super simple.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html">Prime<span>Grow</span></a>
+        <p>Premium web design for Indian businesses. We build websites that get you real clients.</p>
+        <a href="https://wa.me/9606194167" class="footer-wa" target="_blank">
+          <i class="fab fa-whatsapp"></i> +91 98765 43210
+        </a>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Our Work</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Services</h4>
+        <a href="services.html">Restaurant Websites</a>
+        <a href="services.html">Salon Websites</a>
+        <a href="services.html">Real Estate Websites</a>
+        <a href="services.html">Business Websites</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PrimeGrow. Built with care in Hyderabad 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/9606194167" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  function sendEnquiry() {
+    const name     = document.getElementById('fname').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const business = document.getElementById('business').value;
+    const plan     = document.getElementById('plan').value;
+    const message  = document.getElementById('message').value.trim();
+    if (!name || !phone || !business) {
+      alert('Please fill in Name, Phone, and Business Type.');
+      return;
+    }
+    const text = `Hi PrimeGrow! I'm interested in a website.\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n🏢 Business: ${business}\n💰 Budget: ${plan || 'Not selected'}\n\n📝 ${message || 'No extra details provided.'}`;
+    window.open('https://wa.me/9606194167?text=' + encodeURIComponent(text), '_blank');
+  }
+</script>
+</body>
+</html>

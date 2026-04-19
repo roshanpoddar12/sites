@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Homes — Premium Properties in Hyderabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--blue:#2563eb;--blue-lt:#60a5fa;--navy:#0a1628;--card:#0f1f3d;--text:#e8f0fe;--muted:#7b93c8;--border:rgba(37,99,235,0.2);--radius:14px;--transition:0.3s ease}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;background:var(--navy);color:var(--text);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 44px;transition:var(--transition)}
+.nav.scrolled{background:rgba(8,14,28,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:13px 44px}
+.nav-logo{font-family:'Montserrat',sans-serif;font-size:1.4rem;font-weight:800;color:#fff;letter-spacing:-0.5px}
+.nav-logo span{color:var(--blue-lt)}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:0.87rem;font-weight:500;color:var(--muted);transition:var(--transition)}
+.nav-links a:hover{color:#fff}
+.nav-btn{background:var(--blue);color:#fff;padding:10px 24px;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:0.86rem;font-weight:700;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:var(--transition)}
+.nav-btn:hover{background:#1d4ed8;transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:130px 44px 80px;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80') center/cover no-repeat}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,14,28,0.7) 0%,rgba(8,14,28,0.85) 100%)}
+.hero-content{position:relative;z-index:1;max-width:680px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,0.2);border:1px solid rgba(37,99,235,0.4);color:var(--blue-lt);font-size:0.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 16px;border-radius:50px;margin-bottom:22px}
+.hero h1{font-family:'Montserrat',sans-serif;font-size:clamp(2.4rem,6vw,4rem);font-weight:900;line-height:1.1;letter-spacing:-1px;margin-bottom:18px;color:#fff}
+.hero h1 span{color:var(--blue-lt)}
+.hero p{font-size:1rem;color:rgba(255,255,255,0.75);line-height:1.75;max-width:520px;margin-bottom:36px}
+
+/* Search Bar */
+.search-bar{display:flex;background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.15);border-radius:12px;overflow:hidden;max-width:620px;margin-bottom:28px}
+.search-bar input{flex:1;background:none;border:none;padding:16px 20px;color:#fff;font-family:'Open Sans',sans-serif;font-size:0.92rem;outline:none}
+.search-bar input::placeholder{color:rgba(255,255,255,0.45)}
+.search-bar button{background:var(--blue);color:#fff;border:none;padding:16px 28px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.88rem;cursor:pointer;display:flex;align-items:center;gap:8px;transition:var(--transition)}
+.search-bar button:hover{background:#1d4ed8}
+
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-blue{background:var(--blue);color:#fff;padding:13px 28px;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.9rem;display:inline-flex;align-items:center;gap:8px;transition:var(--transition);border:none;cursor:pointer}
+.btn-blue:hover{background:#1d4ed8;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:#fff;padding:13px 28px;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.9rem;border:1.5px solid rgba(255,255,255,0.3);display:inline-flex;align-items:center;gap:8px;transition:var(--transition)}
+.btn-outline:hover{border-color:var(--blue-lt);color:var(--blue-lt)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.st{background:var(--card);padding:34px 20px;text-align:center}
+.st-num{font-family:'Montserrat',sans-serif;font-size:2.4rem;font-weight:900;color:var(--blue-lt);line-height:1;margin-bottom:5px}
+.st-label{font-size:0.81rem;color:var(--muted);font-weight:500}
+
+/* SECTION */
+.section{padding:92px 0}
+.dark-bg{background:rgba(0,0,0,0.3)}
+.s-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,0.1);border:1px solid var(--border);color:var(--blue-lt);font-size:0.74rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:50px;margin-bottom:12px}
+.s-title{font-family:'Montserrat',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-0.8px;margin-bottom:12px}
+.s-sub{color:var(--muted);font-size:0.95rem;line-height:1.7}
+
+/* PROPERTIES */
+.props-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.prop-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:var(--transition)}
+.prop-card:hover{transform:translateY(-6px);border-color:rgba(37,99,235,0.5);box-shadow:0 16px 48px rgba(0,0,0,0.5)}
+.prop-img{height:220px;position:relative;overflow:hidden}
+.prop-img img{width:100%;height:100%;object-fit:cover;transition:var(--transition)}
+.prop-card:hover .prop-img img{transform:scale(1.06)}
+.prop-badge{position:absolute;top:14px;left:14px;background:var(--blue);color:#fff;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:50px}
+.prop-price-tag{position:absolute;bottom:14px;right:14px;background:rgba(8,14,28,0.88);backdrop-filter:blur(8px);color:#fff;font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:800;padding:6px 14px;border-radius:8px}
+.prop-body{padding:20px}
+.prop-body h3{font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:6px}
+.prop-loc{font-size:0.82rem;color:var(--muted);display:flex;align-items:center;gap:5px;margin-bottom:14px}
+.prop-specs{display:flex;gap:16px;margin-bottom:16px}
+.spec{display:flex;align-items:center;gap:5px;font-size:0.82rem;color:var(--muted)}
+.spec i{color:var(--blue-lt);font-size:0.75rem}
+.prop-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border)}
+.agent-mini{display:flex;align-items:center;gap:8px}
+.agent-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#1d4ed8);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;color:#fff}
+.agent-mini span{font-size:0.78rem;color:var(--muted)}
+.enquire-btn{background:rgba(37,99,235,0.12);border:1px solid var(--border);color:var(--blue-lt);font-size:0.78rem;font-weight:600;padding:6px 14px;border-radius:6px;cursor:pointer;transition:var(--transition);font-family:'Open Sans',sans-serif}
+.enquire-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.why-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:30px;transition:var(--transition)}
+.why-card:hover{border-color:rgba(37,99,235,0.45);transform:translateY(-3px)}
+.why-icon{width:48px;height:48px;background:rgba(37,99,235,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--blue-lt);margin-bottom:16px}
+.why-card h3{font-family:'Montserrat',sans-serif;font-size:0.98rem;font-weight:700;margin-bottom:8px}
+.why-card p{font-size:0.87rem;color:var(--muted);line-height:1.65}
+
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:48px;border-radius:var(--radius);overflow:hidden}
+.proc-step{background:var(--card);padding:32px 24px;text-align:center}
+.proc-num{font-family:'Montserrat',sans-serif;font-size:2.5rem;font-weight:900;color:rgba(37,99,235,0.2);line-height:1;margin-bottom:12px}
+.proc-step h3{font-family:'Montserrat',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:8px}
+.proc-step p{font-size:0.83rem;color:var(--muted);line-height:1.6}
+
+/* AGENT */
+.agent-section{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.agent-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center;padding:88px 0}
+.agent-img-wrap{position:relative}
+.agent-img{border-radius:var(--radius);overflow:hidden;height:400px}
+.agent-img img{width:100%;height:100%;object-fit:cover}
+.agent-card{position:absolute;bottom:-20px;right:-20px;background:var(--navy);border:1px solid var(--border);border-radius:var(--radius);padding:20px;min-width:200px}
+.agent-card h4{font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:700;margin-bottom:4px}
+.agent-card .role{font-size:0.78rem;color:var(--blue-lt);font-weight:600;display:block;margin-bottom:12px}
+.agent-stat{display:flex;justify-content:space-between;font-size:0.8rem;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.agent-text h2{font-family:'Montserrat',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-0.8px;margin-bottom:14px;line-height:1.25}
+.agent-text p{color:var(--muted);font-size:0.95rem;line-height:1.75;margin-bottom:14px}
+.agent-creds{display:flex;flex-direction:column;gap:10px;margin:24px 0}
+.cred{display:flex;align-items:center;gap:10px;font-size:0.87rem;color:var(--muted)}
+.cred i{color:var(--blue-lt);width:16px}
+
+/* REVIEWS */
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.rv-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+.rv-stars{color:var(--blue-lt);font-size:0.85rem;letter-spacing:2px;margin-bottom:12px}
+.rv-text{font-size:0.9rem;color:var(--muted);line-height:1.75;margin-bottom:16px;font-style:italic}
+.rv-author{display:flex;align-items:center;gap:10px}
+.rv-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#1e3a8a);display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;color:#fff}
+.rv-author strong{display:block;font-size:0.88rem;font-weight:600}
+.rv-author span{font-size:0.78rem;color:var(--muted)}
+
+/* CONTACT */
+.contact-section{padding:92px 0;background:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80') center/cover no-repeat;position:relative}
+.contact-section::before{content:'';position:absolute;inset:0;background:rgba(8,14,28,0.88)}
+.contact-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.contact-text h2{font-family:'Montserrat',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-0.8px;margin-bottom:14px}
+.contact-text p{color:rgba(255,255,255,0.7);font-size:0.95rem;line-height:1.75;margin-bottom:28px}
+.contact-method{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cm-icon{width:42px;height:42px;background:rgba(37,99,235,0.15);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--blue-lt)}
+.cm-info strong{display:block;font-size:0.85rem;font-weight:600}
+.cm-info span{font-size:0.82rem;color:var(--muted)}
+.contact-form{background:rgba(8,14,28,0.8);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--radius);padding:36px}
+.contact-form h3{font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:22px}
+.f-group{margin-bottom:14px;display:flex;flex-direction:column;gap:6px}
+.f-group label{font-size:0.79rem;font-weight:600;color:var(--muted)}
+.f-group input,.f-group select{background:rgba(255,255,255,0.06);border:1.5px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--text);font-family:'Open Sans',sans-serif;font-size:0.9rem;outline:none;transition:var(--transition);width:100%}
+.f-group input:focus,.f-group select:focus{border-color:var(--blue)}
+.f-group select option{background:var(--navy)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* FOOTER */
+.footer{padding:60px 0 30px;border-top:1px solid var(--border)}
+.footer-inner{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.f-brand .logo{font-family:'Montserrat',sans-serif;font-size:1.35rem;font-weight:800;color:#fff;display:block;margin-bottom:12px}
+.f-brand .logo span{color:var(--blue-lt)}
+.f-brand p{font-size:0.87rem;color:var(--muted);line-height:1.7;max-width:260px;margin-bottom:18px}
+.f-col h4{font-size:0.79rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:14px}
+.f-col a{display:block;font-size:0.87rem;color:var(--muted);margin-bottom:9px;transition:var(--transition)}
+.f-col a:hover{color:var(--blue-lt)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:22px;text-align:center;font-size:0.82rem;color:var(--muted)}
+.pg-credit{display:inline-flex;align-items:center;gap:6px;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.25);color:#9f67f7;font-size:0.78rem;font-weight:600;padding:5px 14px;border-radius:50px}
+.wa{position:fixed;bottom:26px;right:26px;width:56px;height:56px;background:#25D366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 20px rgba(37,211,102,0.45);z-index:999;transition:var(--transition)}
+.wa:hover{transform:scale(1.12)}
+
+@media(max-width:900px){
+  .nav{padding:14px 20px}
+  .nav-links{display:none}
+  .hero{padding:120px 20px 70px}
+  .stats,.process-grid{grid-template-columns:repeat(2,1fr)}
+  .props-grid,.why-grid,.rv-grid{grid-template-columns:1fr}
+  .agent-inner,.contact-inner,.footer-inner{grid-template-columns:1fr}
+  .agent-card{position:relative;bottom:auto;right:auto;margin-top:16px}
+  .f-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">Dream<span>Homes</span></div>
+  <div class="nav-links">
+    <a href="#properties">Properties</a>
+    <a href="#why">Why Us</a>
+    <a href="#agent">Our Agent</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-btn" onclick="wa()"><i class="fab fa-whatsapp"></i> Schedule a Visit</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag"><i class="fas fa-home"></i> Trusted Since 2015 · Hyderabad</div>
+    <h1>Find Your Perfect <span>Dream Home</span> in Hyderabad</h1>
+    <p>Browse 200+ premium properties — apartments, villas, and flats across the best localities. Expert guidance from search to keys.</p>
+    <div class="search-bar">
+      <input type="text" placeholder="Search by area — Banjara Hills, Jubilee Hills, Gachibowli...">
+      <button onclick="wa()"><i class="fas fa-search"></i> Search</button>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-blue" onclick="wa()"><i class="fab fa-whatsapp"></i> Talk to an Agent</button>
+      <a href="#properties" class="btn-outline"><i class="fas fa-building"></i> Browse Properties</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="st"><div class="st-num">200+</div><div class="st-label">Properties Listed</div></div>
+  <div class="st"><div class="st-num">500+</div><div class="st-label">Happy Families</div></div>
+  <div class="st"><div class="st-num">10+</div><div class="st-label">Years Experience</div></div>
+  <div class="st"><div class="st-num">4.9★</div><div class="st-label">Google Rating</div></div>
+</div>
+
+<!-- PROPERTIES -->
+<section class="section" id="properties">
+  <div class="container">
+    <div class="s-tag">Featured Listings</div>
+    <h2 class="s-title">Hand-Picked <span style="color:var(--blue-lt)">Premium Properties</span></h2>
+    <div class="s-sub">Every property is verified, inspected, and listed with complete transparency.</div>
+    <div class="props-grid">
+      <!-- Card 1 -->
+      <div class="prop-card">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=500&q=80" alt="Luxury Apartment">
+          <span class="prop-badge">Ready to Move</span>
+          <div class="prop-price-tag">₹85 Lakh</div>
+        </div>
+        <div class="prop-body">
+          <h3>Skyline Luxury Apartment</h3>
+          <div class="prop-loc"><i class="fas fa-map-marker-alt" style="color:var(--blue-lt)"></i> Banjara Hills, Hyderabad</div>
+          <div class="prop-specs">
+            <span class="spec"><i class="fas fa-bed"></i> 3 BHK</span>
+            <span class="spec"><i class="fas fa-bath"></i> 3 Baths</span>
+            <span class="spec"><i class="fas fa-vector-square"></i> 1,850 sq.ft</span>
+          </div>
+          <div class="prop-footer">
+            <div class="agent-mini">
+              <div class="agent-av">RV</div>
+              <span>Ravi Varma</span>
+            </div>
+            <button class="enquire-btn" onclick="wa()">Enquire</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="prop-card">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?w=500&q=80" alt="Luxury Villa">
+          <span class="prop-badge" style="background:#f59e0b;color:#000">Premium Villa</span>
+          <div class="prop-price-tag">₹2.4 Cr</div>
+        </div>
+        <div class="prop-body">
+          <h3>Palm Grove Luxury Villa</h3>
+          <div class="prop-loc"><i class="fas fa-map-marker-alt" style="color:var(--blue-lt)"></i> Jubilee Hills, Hyderabad</div>
+          <div class="prop-specs">
+            <span class="spec"><i class="fas fa-bed"></i> 4 BHK</span>
+            <span class="spec"><i class="fas fa-bath"></i> 4 Baths</span>
+            <span class="spec"><i class="fas fa-vector-square"></i> 3,600 sq.ft</span>
+          </div>
+          <div class="prop-footer">
+            <div class="agent-mini">
+              <div class="agent-av">SP</div>
+              <span>Sunita Patel</span>
+            </div>
+            <button class="enquire-btn" onclick="wa()">Enquire</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="prop-card">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500&q=80" alt="Modern Flat">
+          <span class="prop-badge" style="background:#10b981">New Launch</span>
+          <div class="prop-price-tag">₹54 Lakh</div>
+        </div>
+        <div class="prop-body">
+          <h3>Gachibowli Tech Residency</h3>
+          <div class="prop-loc"><i class="fas fa-map-marker-alt" style="color:var(--blue-lt)"></i> Gachibowli, Hyderabad</div>
+          <div class="prop-specs">
+            <span class="spec"><i class="fas fa-bed"></i> 2 BHK</span>
+            <span class="spec"><i class="fas fa-bath"></i> 2 Baths</span>
+            <span class="spec"><i class="fas fa-vector-square"></i> 1,150 sq.ft</span>
+          </div>
+          <div class="prop-footer">
+            <div class="agent-mini">
+              <div class="agent-av">RV</div>
+              <span>Ravi Varma</span>
+            </div>
+            <button class="enquire-btn" onclick="wa()">Enquire</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <button class="btn-blue" onclick="wa()"><i class="fab fa-whatsapp"></i> See All 200+ Properties on WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section dark-bg" id="why">
+  <div class="container">
+    <div class="s-tag">Why Choose Us</div>
+    <h2 class="s-title">The <span style="color:var(--blue-lt)">Dream Homes</span> Advantage</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Verified Properties Only</h3>
+        <p>Every listing is physically inspected and legally verified. No surprises, no fraud.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-user-tie"></i></div>
+        <h3>Expert Agent Guidance</h3>
+        <p>Our agents guide you from first visit to final registration — completely free of charge.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-rupee-sign"></i></div>
+        <h3>No Hidden Charges</h3>
+        <p>Zero brokerage for buyers. Zero commission until you find the right home.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-home"></i></div>
+        <h3>200+ Properties</h3>
+        <p>The widest selection across Banjara Hills, Jubilee Hills, Gachibowli, HITEC City, and more.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-file-contract"></i></div>
+        <h3>Legal & Documentation Help</h3>
+        <p>We handle all paperwork — sale deed, registration, home loan liaisoning — end to end.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-comments"></i></div>
+        <h3>WhatsApp-First Service</h3>
+        <p>Chat, share docs, and schedule visits — all via WhatsApp. No app downloads needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section">
+  <div class="container">
+    <div class="s-tag">How It Works</div>
+    <h2 class="s-title">Your Home-Buying <span style="color:var(--blue-lt)">Journey</span></h2>
+    <div class="process-grid">
+      <div class="proc-step"><div class="proc-num">01</div><h3>Share Requirements</h3><p>Tell us your budget, locality, and size preferences on WhatsApp.</p></div>
+      <div class="proc-step"><div class="proc-num">02</div><h3>Get Curated List</h3><p>We send you a shortlist of verified properties matching your needs.</p></div>
+      <div class="proc-step"><div class="proc-num">03</div><h3>Site Visits</h3><p>We arrange guided visits at your convenience — no pressure, no rush.</p></div>
+      <div class="proc-step"><div class="proc-num">04</div><h3>Close & Register</h3><p>We handle negotiation, documentation, and registration. You get the keys!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENT -->
+<section class="agent-section" id="agent">
+  <div class="container">
+    <div class="agent-inner">
+      <div class="agent-img-wrap">
+        <div class="agent-img">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80" alt="Lead Agent">
+        </div>
+        <div class="agent-card">
+          <h4>Ravi Varma</h4>
+          <span class="role">Lead Property Consultant</span>
+          <div class="agent-stat"><span>10+ Years</span><span>500+ Deals</span><span>4.9 ★</span></div>
+        </div>
+      </div>
+      <div class="agent-text">
+        <div class="s-tag">Meet Your Consultant</div>
+        <h2>Expert Guidance, <span style="color:var(--blue-lt)">Every Step</span></h2>
+        <p>With 10+ years in Hyderabad's premium real estate market, Ravi Varma has helped 500+ families find their dream homes. His zero-pressure approach and deep market knowledge make him the trusted choice.</p>
+        <div class="agent-creds">
+          <div class="cred"><i class="fas fa-check-circle"></i> 500+ successful property transactions</div>
+          <div class="cred"><i class="fas fa-check-circle"></i> Expertise in Banjara Hills, Jubilee Hills, Gachibowli</div>
+          <div class="cred"><i class="fas fa-check-circle"></i> Home loan guidance & documentation support</div>
+          <div class="cred"><i class="fas fa-check-circle"></i> Available 7 days a week via WhatsApp</div>
+        </div>
+        <button class="btn-blue" onclick="wa()"><i class="fab fa-whatsapp"></i> Chat with Ravi Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section dark-bg" id="reviews">
+  <div class="container">
+    <div class="s-tag">Client Testimonials</div>
+    <h2 class="s-title">500+ <span style="color:var(--blue-lt)">Happy Families</span></h2>
+    <div class="rv-grid">
+      <div class="rv-card">
+        <div class="rv-stars">★★★★★</div>
+        <p>"Ravi found us the perfect 3BHK in Banjara Hills within 2 weeks of sharing our requirements. The entire process — from visit to registration — was handled seamlessly."</p>
+        <div class="rv-author">
+          <div class="rv-av">AK</div>
+          <div><strong>Arun Kumar</strong><span>Bought 3 BHK · Banjara Hills</span></div>
+        </div>
+      </div>
+      <div class="rv-card">
+        <div class="rv-stars">★★★★★</div>
+        <p>"We were new to Hyderabad and had no idea about localities. Dream Homes guided us beautifully. Very honest, no pressure, and the property we got is exactly what we wanted."</p>
+        <div class="rv-author">
+          <div class="rv-av">MS</div>
+          <div><strong>Manish Sharma</strong><span>Bought Villa · Jubilee Hills</span></div>
+        </div>
+      </div>
+      <div class="rv-card">
+        <div class="rv-stars">★★★★★</div>
+        <p>"Got a great deal on my flat in Gachibowli. Ravi negotiated brilliantly on my behalf and the legal documentation was handled perfectly. 100% trustworthy team."</p>
+        <div class="rv-author">
+          <div class="rv-av">PN</div>
+          <div><strong>Preethi Nair</strong><span>Bought 2 BHK · Gachibowli</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-text">
+        <div class="s-tag">Get In Touch</div>
+        <h2>Start Your Property Search <span style="color:var(--blue-lt)">Today</span></h2>
+        <p>Tell us what you're looking for and our expert agents will reach out with the best matching properties — completely free.</p>
+        <div class="contact-method">
+          <div class="cm-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="cm-info"><strong>WhatsApp (Recommended)</strong><span>+91 98765 43210 — Reply in 30 minutes</span></div>
+        </div>
+        <div class="contact-method">
+          <div class="cm-icon"><i class="fas fa-envelope"></i></div>
+          <div class="cm-info"><strong>Email</strong><span>homes@dreamhomes.in</span></div>
+        </div>
+        <div class="contact-method">
+          <div class="cm-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="cm-info"><strong>Office</strong><span>202, Prestige Tower, Banjara Hills, Hyderabad</span></div>
+        </div>
+        <div class="contact-method">
+          <div class="cm-icon"><i class="fas fa-clock"></i></div>
+          <div class="cm-info"><strong>Hours</strong><span>Mon–Sat, 9 AM – 7 PM · Sunday by appointment</span></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Find Your Home</h3>
+        <div class="f-row">
+          <div class="f-group"><label>Name</label><input type="text" placeholder="Your Name"></div>
+          <div class="f-group"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"></div>
+        </div>
+        <div class="f-group">
+          <label>Property Type</label>
+          <select>
+            <option disabled selected>What are you looking for?</option>
+            <option>2 BHK Apartment</option>
+            <option>3 BHK Apartment</option>
+            <option>Luxury Villa</option>
+            <option>Independent House</option>
+            <option>Commercial Property</option>
+            <option>Plot / Land</option>
+          </select>
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label>Budget</label>
+            <select>
+              <option disabled selected>Select budget</option>
+              <option>Under ₹30 Lakh</option>
+              <option>₹30–60 Lakh</option>
+              <option>₹60L–1 Crore</option>
+              <option>₹1–2 Crore</option>
+              <option>₹2 Crore+</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label>Preferred Area</label>
+            <select>
+              <option disabled selected>Locality</option>
+              <option>Banjara Hills</option>
+              <option>Jubilee Hills</option>
+              <option>Gachibowli</option>
+              <option>HITEC City</option>
+              <option>Kondapur</option>
+              <option>Any / Open to suggestions</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-blue" style="width:100%;justify-content:center;padding:14px" onclick="wa()">
+          <i class="fab fa-whatsapp"></i> Send Requirement on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="f-brand">
+        <span class="logo">Dream<span>Homes</span></span>
+        <p>Hyderabad's most trusted real estate consultancy. 500+ families housed. Zero brokerage for buyers.</p>
+        <a class="pg-credit" href="../../primegrow/index.html" target="_blank">
+          <i class="fas fa-code"></i> Built by PrimeGrow
+        </a>
+      </div>
+      <div class="f-col">
+        <h4>Properties</h4>
+        <a href="#properties">2 BHK Apartments</a>
+        <a href="#properties">3 BHK Apartments</a>
+        <a href="#properties">Luxury Villas</a>
+        <a href="#properties">Commercial Spaces</a>
+      </div>
+      <div class="f-col">
+        <h4>Quick Links</h4>
+        <a href="#why">Why Dream Homes</a>
+        <a href="#agent">Our Agent</a>
+        <a href="#reviews">Client Reviews</a>
+        <a onclick="wa()" style="cursor:pointer">WhatsApp: +91 98765 43210</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Dream Homes. Premium Real Estate · Hyderabad, Telangana</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="#" onclick="wa();return false;"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60));
+  function wa(){window.open('https://wa.me/919876543210?text=Hi%20Dream%20Homes!%20I%20am%20looking%20for%20a%20property%20in%20Hyderabad.','_blank')}
+</script>
+</body>
+</html>
